@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          Int      @id @default(autoincrement())
+  username    String   @unique @db.VarChar(50)
+  password    String   @db.VarChar(255)
+  displayName String   @db.VarChar(50)
+  createdAt   DateTime @default(now())
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  code        String   @unique @db.VarChar(50)
+  name        String   @db.VarChar(100)
+  brand       String   @db.VarChar(50)
+  category    String   @db.VarChar(50)
+  costPrice   Decimal  @db.Decimal(10, 2)
+  retailPrice Decimal  @db.Decimal(10, 2)
+  stock       Int      @default(0)
+  alertStock  Int      @default(5)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  purchaseItems PurchaseItem[]
+  saleItems     SaleItem[]
+  inventoryLogs InventoryLog[]
+}
+
+model PurchaseOrder {
+  id          Int            @id @default(autoincrement())
+  supplier    String         @db.VarChar(100)
+  totalAmount Decimal        @db.Decimal(10, 2)
+  date        DateTime       @default(now())
+  remark      String?        @db.VarChar(500)
+  createdAt   DateTime       @default(now())
+
+  items       PurchaseItem[]
+}
+
+model PurchaseItem {
+  id              Int           @id @default(autoincrement())
+  purchaseOrderId Int
+  productId       Int
+  quantity        Int
+  unitPrice       Decimal       @db.Decimal(10, 2)
+
+  purchaseOrder   PurchaseOrder @relation(fields: [purchaseOrderId], references: [id])
+  product         Product       @relation(fields: [productId], references: [id])
+}
+
+model SaleOrder {
+  id            Int         @id @default(autoincrement())
+  totalAmount   Decimal     @db.Decimal(10, 2)
+  paymentMethod String      @db.VarChar(20)
+  date          DateTime    @default(now())
+  remark        String?     @db.VarChar(500)
+  createdAt     DateTime    @default(now())
+
+  items         SaleItem[]
+}
+
+model SaleItem {
+  id          Int        @id @default(autoincrement())
+  saleOrderId Int
+  productId   Int
+  quantity    Int
+  unitPrice   Decimal    @db.Decimal(10, 2)
+
+  saleOrder   SaleOrder  @relation(fields: [saleOrderId], references: [id])
+  product     Product    @relation(fields: [productId], references: [id])
+}
+
+model InventoryLog {
+  id         Int      @id @default(autoincrement())
+  productId  Int
+  change     Int
+  stockAfter Int
+  type       String   @db.VarChar(20)
+  referenceId Int?
+  createdAt  DateTime @default(now())
+
+  product    Product  @relation(fields: [productId], references: [id])
+}

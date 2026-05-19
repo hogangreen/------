@@ -1,0 +1,822 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+  @page { margin: 2cm; size: A4; }
+  body { font-family: 'Microsoft YaHei', 'PingFang SC', Helvetica, Arial, sans-serif; font-size: 12pt; line-height: 1.8; color: #1a1a1a; max-width: 800px; margin: 0 auto; padding: 0; }
+  h1 { font-size: 22pt; color: #1677ff; border-bottom: 3px solid #1677ff; padding-bottom: 8px; margin-top: 40px; page-break-before: always; }
+  h1:first-of-type { page-break-before: avoid; }
+  h2 { font-size: 16pt; color: #333; border-bottom: 1px solid #e8e8e8; padding-bottom: 4px; margin-top: 30px; }
+  h3 { font-size: 13pt; color: #555; margin-top: 20px; }
+  pre { background: #f6f8fa; border: 1px solid #e8e8e8; border-radius: 6px; padding: 14px; font-size: 10pt; line-height: 1.5; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+  code { font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace; font-size: 10pt; background: #f0f0f0; padding: 2px 5px; border-radius: 3px; }
+  pre code { background: none; padding: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 11pt; }
+  th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+  th { background: #f5f5f5; font-weight: 600; }
+  blockquote { border-left: 4px solid #1677ff; margin: 16px 0; padding: 8px 16px; background: #f0f5ff; border-radius: 0 4px 4px 0; }
+  blockquote p { margin: 4px 0; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  hr { border: none; border-top: 2px dashed #ddd; margin: 30px 0; }
+  .cover { text-align: center; padding-top: 200px; page-break-after: always; }
+  .cover h1 { font-size: 28pt; border: none; color: #1677ff; margin-bottom: 20px; }
+  .cover .subtitle { font-size: 14pt; color: #666; margin-bottom: 40px; }
+  .cover .meta { font-size: 11pt; color: #999; }
+  .cover .line { width: 100px; height: 3px; background: #1677ff; margin: 30px auto; }
+  a { color: #1677ff; text-decoration: none; }
+</style></head><body><div class="cover"><h1>服装进销存 Web 开发教程</h1><div class="line"></div><div class="subtitle">从零开始的 Web 应用开发全流程讲解</div><div class="meta">适合学生和初学者的完整教程</div></div><div style="page-break-before: always;"><h2 style="border: none; text-align: center; font-size: 18pt; color: #333;">目录</h2><ul style="list-style: none; padding: 0; margin-top: 30px;"><li style="margin: 6px 0; "><a href="#服装进销存-web-应用-—-从零开始的开发教程" style="text-decoration: none; color: #1677ff;">服装进销存 Web 应用 — 从零开始的开发教程</a></li><li style="margin: 6px 0; padding-left: 24px; font-size: 11pt;"><a href="#目录" style="text-decoration: none; color: #1677ff;">目录</a></li><li style="margin: 6px 0; padding-left: 24px; font-size: 11pt;"><a href="#1.-整体架构一张图看懂-web-应用" style="text-decoration: none; color: #1677ff;">1. 整体架构：一张图看懂 Web 应用</a></li><li style="margin: 6px 0; padding-left: 24px; font-size: 11pt;"><a href="#2.-技术栈全景每个工具是干什么的" style="text-decoration: none; color: #1677ff;">2. 技术栈全景：每个工具是干什么的</a></li><li style="margin: 6px 0; padding-left: 24px; font-size: 11pt;"><a href="#3.-前后端通信原理数据到底是怎么跑的" style="text-decoration: none; color: #1677ff;">3. 前后端通信原理：数据到底是怎么跑的</a></li><li style="margin: 6px 0; padding-left: 24px; font-size: 11pt;"><a href="#4.-项目初始化从零搭起架子" style="text-decoration: none; color: #1677ff;">4. 项目初始化：从零搭起架子</a></li><li style="margin: 6px 0; padding-left: 24px; font-size: 11pt;"><a href="#5.-数据库设计与-prisma-orm" style="text-decoration: none; color: #1677ff;">5. 数据库设计与 Prisma ORM</a></li><li style="margin: 6px 0; padding-left: 24px; font-size: 11pt;"><a href="#6.-后端-api-开发express-路由详解" style="text-decoration: none; color: #1677ff;">6. 后端 API 开发：Express 路由详解</a></li><li style="margin: 6px 0; padding-left: 24px; font-size: 11pt;"><a href="#7.-前端页面开发react-+-ant-design" style="text-decoration: none; color: #1677ff;">7. 前端页面开发：React + Ant Design</a></li><li style="margin: 6px 0; padding-left: 24px; font-size: 11pt;"><a href="#8.-完整的请求示例创建一个进货单" style="text-decoration: none; color: #1677ff;">8. 完整的请求示例：创建一个进货单</a></li><li style="margin: 6px 0; padding-left: 24px; font-size: 11pt;"><a href="#9.-部署上线" style="text-decoration: none; color: #1677ff;">9. 部署上线</a></li><li style="margin: 6px 0; padding-left: 24px; font-size: 11pt;"><a href="#10.-总结与延伸" style="text-decoration: none; color: #1677ff;">10. 总结与延伸</a></li></ul></div>
+<h1 id="服装进销存-web-应用-—-从零开始的开发教程">服装进销存 Web 应用 — 从零开始的开发教程</h1>
+<blockquote>适合人群：有基本编程概念但未系统学过 Web 开发的学生
+源码项目：本教程所使用的完整项目代码</blockquote>
+<hr>
+
+<h2 id="目录">目录</h2>
+<ol>
+  <li>[整体架构：一张图看懂 Web 应用](#1-整体架构一张图看懂-web-应用)</li>
+  <li>[技术栈全景：每个工具是干什么的](#2-技术栈全景每个工具是干什么的)</li>
+  <li>[前后端通信原理：数据到底是怎么跑的](#3-前后端通信原理数据到底是怎么跑的)</li>
+  <li>[项目初始化：从零搭起架子](#4-项目初始化从零搭起架子)</li>
+  <li>[数据库设计与 Prisma ORM](#5-数据库设计与-prisma-orm)</li>
+  <li>[后端 API 开发：Express 路由详解](#6-后端-api-开发express-路由详解)</li>
+  <li>[前端页面开发：React + Ant Design](#7-前端页面开发react--ant-design)</li>
+  <li>[完整的请求示例：创建一个进货单](#8-完整的请求示例创建一个进货单)</li>
+  <li>[部署上线](#9-部署上线)</li>
+  <li>[总结与延伸](#10-总结与延伸)</li>
+</ol>
+<hr>
+
+<h2 id="1.-整体架构一张图看懂-web-应用">1. 整体架构：一张图看懂 Web 应用</h2>
+
+<pre><code>┌─────────────────────────────────────────────────────────────┐
+│                        用户浏览器                            │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │              React 前端 (localhost:5173)              │   │
+│  │  ┌─────────┐  ┌──────────┐  ┌────────────────────┐  │   │
+│  │  │ 登录页面 │  │ 商品管理  │  │  销售收银页面      │  │   │
+│  │  ├─────────┤  ├──────────┤  ├────────────────────┤  │   │
+│  │  │ 进货管理 │  │ 库存管理  │  │  报表统计页面      │  │   │
+│  │  └─────────┘  └──────────┘  └────────────────────┘  │   │
+│  │                        │                             │   │
+│  │              axios 发送 HTTP 请求                     │   │
+│  └──────────────────────┬───────────────────────────────┘   │
+└─────────────────────────┼───────────────────────────────────┘
+                          │  axios/fetch
+                          │  http://localhost:5173/api/xxx
+                          │  (开发时通过 Vite 代理转发)
+                          ▼
+┌─────────────────────────────────────────────────────────────┐
+│                   Express 后端 (localhost:3000)              │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌────────────┐  │
+│  │ 认证路由  │  │ 商品路由  │  │ 进货路由  │  │  销售路由   │  │
+│  ├──────────┤  ├──────────┤  ├──────────┤  ├────────────┤  │
+│  │ 库存路由  │  │ 报表路由  │  │ 中间件    │  │  Prisma    │  │
+│  └──────────┘  └──────────┘  └──────────┘  └──────┬─────┘  │
+│                                                    │         │
+│                  Prisma ORM                         │         │
+└──────────────────────┬──────────────────────────────┘         │
+                       │          SQL 语句                       │
+                       ▼                                        │
+┌──────────────────────────────────────────────────────────────┐│
+│                      MySQL 数据库                             ││
+│   ┌─────────┐  ┌──────────────┐  ┌──────────┐               ││
+│   │ Product │  │ PurchaseOrder │  │ SaleOrder │               ││
+│   ├─────────┤  ├──────────────┤  ├──────────┤               ││
+│   │ User    │  │ InventoryLog │  │ ...      │               ││
+│   └─────────┘  └──────────────┘  └──────────┘               ││
+└──────────────────────────────────────────────────────────────┘</code></pre>
+<p>这个架构叫 **前后端分离**（Frontend-Backend Separation）：</p>
+<ul>
+  <li>**前端**（Frontend） = 你看到的页面。HTML + CSS + JavaScript，运行在**浏览器**里</li>
+  <li>**后端**（Backend） = 你看不到的服务器程序。处理数据、存数据库，运行在**服务器**上</li>
+  <li>**数据库**（Database） = 存数据的地方。类似 Excel 表格，但更强大</li>
+</ul>
+<p>前后端之间通过 **HTTP 请求** 通信，数据格式用 **JSON**。</p>
+<hr>
+
+<h2 id="2.-技术栈全景每个工具是干什么的">2. 技术栈全景：每个工具是干什么的</h2>
+<table>
+<thead><tr><th>[object Object]</th><th>[object Object]</th><th>[object Object]</th></tr></thead>
+<tbody>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>[object Object]</th><th>[object Object]</th><th>[object Object]</th></tr></thead>
+<tbody>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>[object Object]</th><th>[object Object]</th></tr></thead>
+<tbody>
+<tr><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>[object Object]</th><th>[object Object]</th></tr></thead>
+<tbody>
+<tr><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td></tr>
+</tbody>
+</table>
+<hr>
+
+<h2 id="3.-前后端通信原理数据到底是怎么跑的">3. 前后端通信原理：数据到底是怎么跑的</h2>
+<blockquote>⭐ **这是最重要的部分，理解了这里就理解了 Web 开发的核心。**</blockquote>
+<p>当你在浏览器里访问一个网站，浏览器会发送 **HTTP 请求** 到服务器，服务器处理完后返回 **HTTP 响应**。</p>
+
+<pre><code>你（浏览器）               服务器
+    │                       │
+    │─── 请求 ─────────────→│
+    │   "我要登录"           │   处理请求
+    │                       │   (查数据库、验证密码)
+    │←── 响应 ──────────────│
+    │   "登录成功，这是你的  │
+    │    用户信息和令牌"     │</code></pre>
+<p>HTTP 定义了几个"动作"来表示你想做什么：</p>
+<table>
+<thead><tr><th>[object Object]</th><th>[object Object]</th><th>[object Object]</th></tr></thead>
+<tbody>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+</tbody>
+</table>
+<p>这对应了数据库的 **CRUD**：Create（创建）、Read（读取）、Update（更新）、Delete（删除）。</p>
+<p>RESTful API 是一种设计风格，把每个"东西"（资源）映射到一个 URL：</p>
+
+<pre><code>GET    /api/products          → 获取所有商品
+POST   /api/products          → 创建新商品
+GET    /api/products/1        → 获取 ID=1 的商品
+PUT    /api/products/1        → 修改 ID=1 的商品
+DELETE /api/products/1        → 删除 ID=1 的商品</code></pre>
+<p>用**名词**表示资源，用**HTTP 方法**表示动作。</p>
+<p>前后端传递的数据用 JSON（JavaScript Object Notation）格式：</p>
+
+<pre><code>{
+  "name": "卫衣",
+  "price": 199.00,
+  "stock": 50
+}</code></pre>
+<p>JSON 的好处：</p>
+<ul>
+  <li>**人类可读** — 一看就懂</li>
+  <li>**语言无关** — 任何编程语言都能解析</li>
+  <li>**轻量** — 比 XML 省流量</li>
+</ul>
+<p>以"用户登录"为例，这是**最典型**的前后端交互：</p>
+
+<pre><code>Step 1: 用户在浏览器输入账号密码，点击登录
+
+Step 2（前端）: React 页面中的代码执行：
+```javascript
+// Login.jsx
+const res = await axios.post('/api/auth/login', {
+  username: 'admin',
+  password: '123456'
+});</code></pre>
+<p>Step 3: 浏览器把数据打包成 HTTP 请求发送到服务器：</p>
+
+<pre><code>POST /api/auth/login HTTP/1.1
+Content-Type: application/json
+
+{"username":"admin","password":"123456"}</code></pre>
+<p>Step 4（后端）: Express 收到请求，路由匹配到 auth.js：</p>
+
+<pre><code>router.post('/login', async (req, res) =&gt; {
+  // req.body = { username: 'admin', password: '123456' }
+  const user = await prisma.user.findUnique({ where: { username } });
+  // ... 验证密码 ...
+  const token = generateToken(user);
+  res.json({ token, user: { id: 1, username: 'admin', displayName: '管理员' } });
+});</code></pre>
+<p>Step 5: 服务器返回 HTTP 响应：</p>
+
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"token":"eyJ...","user":{"id":1,"username":"admin","displayName":"管理员"}}</code></pre>
+<p>Step 6（前端）: axios 收到响应，res.data 就是上面的 JSON：</p>
+
+<pre><code>// 拿到 token 后存到 localStorage
+localStorage.setItem('token', res.data.token);
+// 跳转到销售页面
+navigate('/sales');</code></pre>
+<p>Step 7: 浏览器显示销售页面，一次请求完成 ✅</p>
+
+<pre><code>┌────── 前端（浏览器） ──────┐          ┌────── 后端（服务器） ──────┐          ┌── 数据库 ──┐
+│                            │          │                           │          │           │
+│  1. 用户点击"提交"按钮      │          │                           │          │           │
+│  2. React 收集表单数据      │          │                           │          │           │
+│  3. axios.post() 发送请求   │──JSON──→│  4. Express 路由匹配       │          │           │
+│                            │          │  5. 解析 req.body         │──SQL──→  │  6. 执行   │
+│                            │          │  7. Prisma 操作数据库     │          │  写入操作  │
+│                            │          │  8. 返回结果给前端        │←──结果──│           │
+│  9. axios 收到响应         │←──JSON──│                           │          │           │
+│  10. React 更新页面        │          │                           │          │           │
+│  11. 提示"创建成功"        │          │                           │          │           │
+└────────────────────────────┘          └───────────────────────────┘          └───────────┘</code></pre>
+<p>你注意到没有：前端在 `localhost:5173`，后端在 `localhost:3000`，但它们都在同一台电脑上。</p>
+<p>浏览器有 **同源策略**（Same-Origin Policy），`localhost:5173` 不能直接请求 `localhost:3000`（端口不同就算不同源）。解决办法是 Vite 的代理配置：</p>
+
+<pre><code>// vite.config.js
+server: {
+  proxy: {
+    '/api': 'http://localhost:3000'  // 前端请求 /api/xxx 自动转发到后端
+  }
+}</code></pre>
+<p>所以前端代码里写的 `axios.post('/api/auth/login', ...)` 实际上会被转发到 `http://localhost:3000/api/auth/login`。</p>
+<p>**部署到生产环境后**，Nginx 做同样的事：</p>
+
+<pre><code>location /api/ {
+    proxy_pass http://127.0.0.1:3000;
+}</code></pre>
+<hr>
+
+<h2 id="4.-项目初始化从零搭起架子">4. 项目初始化：从零搭起架子</h2>
+
+<pre><code>/  ← 项目根目录 D:\test\abc
+├── server/          ← 后端代码
+├── client/          ← 前端代码
+├── deploy/          ← 部署配置
+└── docs/            ← 文档</code></pre>
+
+<pre><code>cd server
+npm init -y                    # 生成 package.json
+npm install express            # Web 框架
+npm install @prisma/client     # 数据库 ORM
+npm install bcryptjs           # 密码加密
+npm install cors               # 跨域支持
+npm install jsonwebtoken       # JWT 令牌
+npm install dotenv             # 环境变量加载
+npm install prisma --save-dev  # Prisma CLI（开发工具）</code></pre>
+<p>**每个包的作用：**</p>
+<table>
+<thead><tr><th>[object Object]</th><th>[object Object]</th></tr></thead>
+<tbody>
+<tr><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td></tr>
+</tbody>
+</table>
+
+<pre><code>{
+  "type": "module",     // ← 使用 ES Module 语法（import/export）
+  "scripts": {
+    "dev": "node src/index.js"
+  }
+}</code></pre>
+<p>`"type": "module"` 表示我们用 `import` 而不是 `require`。</p>
+
+<pre><code>npm create vite@latest client -- --template react  # 用 Vite 创建 React 项目
+cd client
+npm install antd              # UI 组件库
+npm install react-router-dom  # 路由
+npm install axios             # HTTP 请求
+npm install dayjs             # 日期处理</code></pre>
+<hr>
+
+<h2 id="5.-数据库设计与-prisma-orm">5. 数据库设计与 Prisma ORM</h2>
+<p>**ORM** = Object Relational Mapping（对象关系映射）</p>
+<p>简单说：**让你用 JavaScript 写数据库操作，不用写 SQL**。</p>
+
+<pre><code>不用 ORM 你要写：
+  INSERT INTO products (code, name, stock) VALUES ('A001', '卫衣', 100)
+
+用 ORM 你写：
+  prisma.product.create({ data: { code: 'A001', name: '卫衣', stock: 100 } })</code></pre>
+<p>在 `prisma/schema.prisma` 里定义模型：</p>
+
+<pre><code>model Product {
+  id          Int      @id @default(autoincrement())  // 自增主键
+  code        String   @unique                        // 款号，唯一
+  name        String                                  // 商品名称
+  brand       String                                  // 品牌
+  category    String                                  // 分类
+  costPrice   Decimal  @db.Decimal(10, 2)             // 进货价
+  retailPrice Decimal  @db.Decimal(10, 2)             // 零售价
+  stock       Int      @default(0)                    // 当前库存
+  alertStock  Int      @default(5)                    // 预警阈值
+  createdAt   DateTime @default(now())                // 创建时间
+  updatedAt   DateTime @updatedAt                     // 更新时间
+  items       PurchaseItem[]                          // 关联的进货明细
+  saleItems   SaleItem[]                              // 关联的销售明细
+  inventoryLogs InventoryLog[]                        // 关联的库存日志
+}</code></pre>
+<p>每个字段的含义：</p>
+<ul>
+  <li>`@id @default(autoincrement())` — 自动递增，每新增一条记录自动 +1</li>
+  <li>`@unique` — 这个字段的值不能重复</li>
+  <li>`@db.Decimal(10, 2)` — 10 位数，其中 2 位小数（精确到分）</li>
+  <li>`@default(now())` — 创建时自动填当前时间</li>
+  <li>`@updatedAt` — 修改时自动更新时间</li>
+  <li>`PurchaseItem[]` — 一对多关系，一个商品对应多条进货明细</li>
+</ul>
+
+<pre><code>Product 1 ──── * PurchaseItem * ──── 1 PurchaseOrder
+  │                                      │
+  │           SaleItem                    │
+  │              │                        │
+  │           SaleOrder                   │
+  │                                      │
+  └──── * InventoryLog</code></pre>
+<ul>
+  <li>`1 ──── *` = 一对多关系（一个商品对应多条进货明细）</li>
+  <li>外键（FK）维护关系，比如 `PurchaseItem.productId` 指向 `Product.id`</li>
+</ul>
+
+<pre><code>npx prisma migrate dev --name init</code></pre>
+<p>这个命令：</p>
+<ol>
+  <li>读取 `schema.prisma`</li>
+  <li>生成对应的 SQL 建表语句</li>
+  <li>在 MySQL 中执行 SQL</li>
+  <li>生成 Prisma Client（供代码调用）</li>
+</ol>
+
+<pre><code>import { PrismaClient } from '@prisma/client';
+const prisma = new PrismaClient();
+
+// 查询所有商品
+const products = await prisma.product.findMany();
+
+// 按 ID 查询
+const product = await prisma.product.findUnique({ where: { id: 1 } });
+
+// 创建商品
+const newProduct = await prisma.product.create({
+  data: { code: 'A001', name: '卫衣', stock: 100 }
+});
+
+// 更新库存
+await prisma.product.update({
+  where: { id: 1 },
+  data: { stock: { increment: 10 } }  // 库存 +10
+});
+
+// 删除
+await prisma.product.delete({ where: { id: 1 } });</code></pre>
+<hr>
+
+<h2 id="6.-后端-api-开发express-路由详解">6. 后端 API 开发：Express 路由详解</h2>
+
+<pre><code>import express from 'express';
+import cors from 'cors';
+import 'dotenv/config';            // 加载 .env 文件
+
+const app = express();
+app.use(cors());                   // 允许跨域请求
+app.use(express.json());           // 解析请求体中的 JSON
+
+// 挂载路由
+app.use('/api/auth', authRouter);
+app.use('/api/products', productRouter);
+app.use('/api/purchases', purchaseRouter);
+app.use('/api/sales', saleRouter);
+app.use('/api/inventory', inventoryRouter);
+app.use('/api/reports', reportRouter);
+
+// 统一错误处理
+app.use((err, req, res, next) =&gt; {
+  res.status(500).json({ error: err.message });
+});
+
+app.listen(3000);</code></pre>
+<p>**关键点：**</p>
+<ul>
+  <li>`express.json()` — 把请求体中的 JSON 字符串解析成 JavaScript 对象，这样 `req.body` 就能直接用了</li>
+  <li>`app.use('/api/auth', router)` — 所有 `/api/auth/xxx` 的请求都交给 authRouter 处理</li>
+</ul>
+
+<pre><code>import { Router } from 'express';
+const router = Router();
+
+router.post('/login', async (req, res) =&gt; {
+  // 1. 从请求体中提取数据
+  const { username, password } = req.body;
+
+  // 2. 查数据库
+  const user = await prisma.user.findUnique({ where: { username } });
+
+  // 3. 验证密码
+  if (!user || !bcrypt.compareSync(password, user.password)) {
+    return res.status(401).json({ error: '账号或密码错误' });
+  }
+
+  // 4. 生成 JWT 令牌
+  const token = jwt.sign({ id: user.id }, JWT_SECRET, { expiresIn: '7d' });
+
+  // 5. 返回响应
+  res.json({ token, user: { id: user.id, username: user.username } });
+});</code></pre>
+<p>Express 4.x 有个坑：异步路由里的错误不会被自动捕获：</p>
+
+<pre><code>// 这样写，出错时 Express 不会自动处理
+router.post('/login', async (req, res) =&gt; {
+  const user = await someAsyncFunction();  // 如果这里抛异常...
+  res.json(user);  // 永远不会执行到这里，但请求会一直挂起
+});</code></pre>
+<p>解决方法是用 `asyncHandler` 包裹：</p>
+
+<pre><code>function asyncHandler(fn) {
+  return (req, res, next) =&gt; {
+    Promise.resolve(fn(req, res, next)).catch(next);
+  };
+}
+
+// 使用
+router.post('/login', asyncHandler(async (req, res) =&gt; {
+  const user = await someAsyncFunction();  // 这里抛异常 → catch → next(err) → 错误处理器
+  res.json(user);
+}));</code></pre>
+
+<pre><code>export function authMiddleware(req, res, next) {
+  const header = req.headers.authorization;
+  // 检查请求头里有没有 Bearer token
+  if (!header || !header.startsWith('Bearer ')) {
+    return res.status(401).json({ error: '未登录' });
+  }
+  try {
+    // 验证 token，解析出用户信息
+    req.user = jwt.verify(header.split(' ')[1], JWT_SECRET);
+    next();  // 验证通过，继续处理
+  } catch {
+    return res.status(401).json({ error: '登录已过期' });
+  }
+}</code></pre>
+<p>**工作原理：**</p>
+<ol>
+  <li>用户登录 → 服务器返回 JWT token</li>
+  <li>前端把 token 存到 `localStorage`</li>
+  <li>每次请求都在请求头带上 `Authorization: Bearer <token>`</li>
+  <li>服务器验证 token，通过才允许访问</li>
+</ol>
+
+<pre><code>前端                                 后端
+ │                                    │
+ │  POST /api/login                   │
+ │  → 返回 token                     │
+ │                                    │
+ │  GET /api/products                 │
+ │  Authorization: Bearer eyJ...      │
+ │  ──────────────────────────────→  │  验证 token ✅
+ │                                    │  → 返回商品数据</code></pre>
+<p>进货和销售操作需要同时修改多个表，用事务保证**要么全部成功，要么全部失败**：</p>
+
+<pre><code>const order = await prisma.$transaction(async (tx) =&gt; {
+  // 1. 创建进货单
+  const order = await tx.purchaseOrder.create({ data: { ... } });
+
+  // 2. 更新每个商品的库存
+  for (const item of items) {
+    await tx.product.update({
+      where: { id: item.productId },
+      data: { stock: { increment: item.quantity } }
+    });
+  }
+
+  // 3. 记录库存变动日志
+  await tx.inventoryLog.create({ data: { ... } });
+
+  // 如果中间任何一步失败，所有操作自动回滚
+  return order;
+});</code></pre>
+<p>**为什么需要事务？** 想象一下：创建进货单成功了，但更新库存时服务器断电了。如果没有事务，数据就不一致了（付了钱没拿到货）。事务保证这些操作要么全部完成，要么就像没发生过一样。</p>
+<hr>
+
+<h2 id="7.-前端页面开发react-+-ant-design">7. 前端页面开发：React + Ant Design</h2>
+<p>React 的核心思想是把页面拆成独立的**组件**：</p>
+
+<pre><code>App.jsx                      ← 整个应用
+├── Login.jsx                ← 登录页面
+├── AppLayout.jsx            ← 主布局（左侧导航 + 右侧内容）
+│   ├── Products.jsx         ← 商品管理页面
+│   ├── Purchases.jsx        ← 进货管理页面
+│   ├── PurchaseDetail.jsx   ← 进货单详情
+│   ├── Sales.jsx            ← 销售收银页面
+│   ├── SaleDetail.jsx       ← 销售单详情
+│   ├── Inventory.jsx        ← 库存管理页面
+│   ├── Reports.jsx          ← 报表统计页面
+│   └── Settings.jsx         ← 系统设置页面</code></pre>
+<p>React Router 管理页面跳转，不用每次都请求服务器：</p>
+
+<pre><code>&lt;Routes&gt;
+  &lt;Route path="/login" element={&lt;Login /&gt;} /&gt;
+  &lt;Route path="/" element={&lt;ProtectedRoute&gt;&lt;AppLayout /&gt;&lt;/ProtectedRoute&gt;}&gt;
+    &lt;Route path="products" element={&lt;Products /&gt;} /&gt;
+    &lt;Route path="purchases" element={&lt;Purchases /&gt;} /&gt;
+    &lt;Route path="sales" element={&lt;Sales /&gt;} /&gt;
+    &lt;Route path="inventory" element={&lt;Inventory /&gt;} /&gt;
+    {/* 更多路由... */}
+  &lt;/Route&gt;
+&lt;/Routes&gt;</code></pre>
+<p>**懒加载**（Lazy Loading）：用 `React.lazy()` 让页面按需加载，用户访问时才下载对应的 JS 文件：</p>
+
+<pre><code>const Products = lazy(() =&gt; import('./pages/Products'));
+// 用户点"商品管理"时才下载 Products.jsx 的代码</code></pre>
+<p>封装一个统一的 API 实例，自动处理 token：</p>
+
+<pre><code>// api/index.js
+import axios from 'axios';
+
+const api = axios.create({ baseURL: '/api' });  // 基础路径
+
+// 请求拦截器：每次发请求前自动带上 token
+api.interceptors.request.use(config =&gt; {
+  const token = localStorage.getItem('token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+// 响应拦截器：token 过期时自动跳转到登录页
+api.interceptors.response.use(
+  response =&gt; response,
+  error =&gt; {
+    if (error.response?.status === 401) {
+      localStorage.removeItem('token');
+      window.location.href = '/login';
+    }
+    return Promise.reject(error);
+  }
+);
+
+export default api;</code></pre>
+<p>**为什么要有拦截器？** 如果每个请求都要手动写 `Authorization: Bearer xxx`，太麻烦了。拦截器自动帮我们做这件事。</p>
+
+<pre><code>import React, { useState, useEffect } from 'react';
+import { Table, Button, Modal, Form, Input, message } from 'antd';
+import api from '../api';  // 导入封装好的 axios 实例
+
+export default function Products() {
+  // 1. 定义状态（state）
+  const [products, setProducts] = useState([]);  // 商品列表
+  const [loading, setLoading] = useState(false);  // 加载状态
+  const [modalOpen, setModalOpen] = useState(false);  // 弹窗是否打开
+
+  // 2. 组件加载时获取数据（useEffect）
+  useEffect(() =&gt; {
+    fetchProducts();
+  }, []);
+
+  const fetchProducts = async () =&gt; {
+    setLoading(true);
+    const res = await api.get('/products');  // ← 发送 GET 请求
+    setProducts(res.data.products);          // ← 把返回的数据存到 state
+    setLoading(false);
+  };
+
+  // 3. 渲染页面
+  return (
+    &lt;div&gt;
+      &lt;Button onClick={() =&gt; setModalOpen(true)}&gt;新增商品&lt;/Button&gt;
+      &lt;Table dataSource={products} columns={columns} loading={loading} /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+<table>
+<thead><tr><th>[object Object]</th><th>[object Object]</th><th>[object Object]</th></tr></thead>
+<tbody>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+</tbody>
+</table>
+<hr>
+
+<h2 id="8.-完整的请求示例创建一个进货单">8. 完整的请求示例：创建一个进货单</h2>
+<p>这是理解前后端交互最好的例子，因为涉及多个表的事务操作。</p>
+<p>用户在进货页面点击"新建进货单"，填写：</p>
+<ul>
+  <li>供应商：广州服装厂</li>
+  <li>商品：卫衣（A001）× 50 件，单价 ¥80</li>
+  <li>点击"提交"</li>
+</ul>
+
+<pre><code>// Purchases.jsx
+const handleCreate = async () =&gt; {
+  // 收集表单数据
+  const payload = {
+    supplier: '广州服装厂',
+    items: [
+      { productId: 1, quantity: 50, unitPrice: 80 }
+    ]
+  };
+
+  // 发送 POST 请求到后端
+  const res = await api.post('/purchases', payload);
+};</code></pre>
+
+<pre><code>POST http://localhost:5173/api/purchases
+Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
+Content-Type: application/json
+
+{
+  "supplier": "广州服装厂",
+  "items": [
+    { "productId": 1, "quantity": 50, "unitPrice": 80 }
+  ]
+}</code></pre>
+
+<pre><code>// purchases.js
+router.post('/', asyncHandler(async (req, res) =&gt; {
+  const { supplier, date, remark, items } = req.body;
+  // req.body = 前端发来的 JSON（Express 自动解析）
+
+  const order = await prisma.$transaction(async (tx) =&gt; {
+    let totalAmount = 0;
+
+    // 遍历每个商品
+    for (const item of items) {
+      const product = await tx.product.findUnique({
+        where: { id: item.productId }
+      });
+      // 检查商品是否存在
+      if (!product) throw new Error(`商品 ID ${item.productId} 不存在`);
+
+      totalAmount += Number(item.unitPrice) * item.quantity;
+    }
+
+    // 创建进货单
+    const order = await tx.purchaseOrder.create({
+      data: {
+        supplier: supplier || '',
+        totalAmount,
+        items: { create: [{ productId: 1, quantity: 50, unitPrice: 80 }] },
+      },
+    });
+
+    // 增加库存
+    await tx.product.update({
+      where: { id: 1 },
+      data: { stock: { increment: 50 } },  // 库存 +50
+    });
+
+    // 记录库存日志
+    await tx.inventoryLog.create({
+      data: {
+        productId: 1,
+        change: 50,           // +50
+        stockAfter: 150,       // 变动后库存
+        type: 'PURCHASE',      // 类型：进货
+        referenceId: order.id, // 关联的单号
+      },
+    });
+
+    return order;
+  });
+
+  res.status(201).json(order);  // 返回创建成功的订单
+}));</code></pre>
+
+<pre><code>HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "id": 1,
+  "supplier": "广州服装厂",
+  "totalAmount": 4000.00,
+  "date": "2026-05-18T02:50:00.000Z",
+  "remark": null,
+  "createdAt": "2026-05-18T02:50:00.000Z"
+}</code></pre>
+
+<pre><code>// res.data = 上面的 JSON
+message.success('进货单已创建');  // 提示用户
+fetchOrders();                    // 刷新列表，看到新数据</code></pre>
+
+<pre><code>时间 →→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→
+
+用户                   前端(React)            后端(Express)         MySQL
+ │                       │                      │                   │
+ │ 点击"新建进货单"       │                      │                   │
+ │────────────────────→ │                      │                   │
+ │                       │                      │                   │
+ │                       │ 打开弹窗              │                   │
+ │                       │← 显示表单             │                   │
+ │                       │                      │                   │
+ │ 输入供应商、选择商品   │                      │                   │
+ │────────────────────→ │                      │                   │
+ │                       │                      │                   │
+ │ 点击"提交"            │                      │                   │
+ │────────────────────→ │                      │                   │
+ │                       │                      │                   │
+ │                       │ axios.post()         │                   │
+ │                       │───────────────────→ │                   │
+ │                       │                      │                   │
+ │                       │                      │ 事务开始           │
+ │                       │                      │───→               │
+ │                       │                      │                   │
+ │                       │                      │ 查询商品           │
+ │                       │                      │───→               │
+ │                       │                      │←─── {id:1,name..} │
+ │                       │                      │                   │
+ │                       │                      │ 创建进货单         │
+ │                       │                      │───→               │
+ │                       │                      │←─── {id:1,...}    │
+ │                       │                      │                   │
+ │                       │                      │ 增加库存(+50)      │
+ │                       │                      │───→               │
+ │                       │                      │←─── {stock:150}    │
+ │                       │                      │                   │
+ │                       │                      │ 记录库存日志       │
+ │                       │                      │───→               │
+ │                       │                      │←─── OK            │
+ │                       │                      │                   │
+ │                       │                      │ 事务提交           │
+ │                       │                      │───→               │
+ │                       │                      │                   │
+ │                       │  ←── 201 {id:1,...}  │                   │
+ │                       │                      │                   │
+ │                       │ message.success()    │                   │
+ │                       │ fetchOrders() → 刷新 │                   │
+ │                       │                      │                   │
+ │ 看到"进货单已创建"     │                      │                   │
+ │←──────────────────── │                      │                   │
+ │                       │                      │                   │</code></pre>
+<hr>
+
+<h2 id="9.-部署上线">9. 部署上线</h2>
+
+<pre><code>cd client
+npx vite build  # 生成 dist/ 目录（纯 HTML + CSS + JS）</code></pre>
+<p>构建产物可以直接用 Nginx 服务器：</p>
+
+<pre><code>server {
+    listen 80;
+    root /var/www/clothing-inventory;  # dist/ 放到这里
+    index index.html;
+
+    location /api/ {
+        proxy_pass http://127.0.0.1:3000;  # API 请求转发到 Node.js
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;  # SPA 路由支持
+    }
+}</code></pre>
+<table>
+<thead><tr><th>[object Object]</th><th>[object Object]</th><th>[object Object]</th></tr></thead>
+<tbody>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+<tr><td>[object Object]</td><td>[object Object]</td><td>[object Object]</td></tr>
+</tbody>
+</table>
+<p>原理一样：**拦截 `/api/` 开头的请求，转发到后端端口 3000**。</p>
+
+<pre><code>// 开发环境：Vite 自动转发
+server: { proxy: { '/api': 'http://localhost:3000' } }
+// → axios.get('/api/products') 自动变成 http://localhost:3000/api/products
+
+// 生产环境：Nginx 转发
+location /api/ { proxy_pass http://127.0.0.1:3000; }
+// → 浏览器请求 https://你的域名/api/products → Nginx → localhost:3000</code></pre>
+<hr>
+
+<h2 id="10.-总结与延伸">10. 总结与延伸</h2>
+<ol>
+  <li>**前后端分离** — 前端负责展示，后端负责数据</li>
+  <li>**HTTP + JSON** — 前后端通过 HTTP 请求传递 JSON 数据</li>
+  <li>**RESTful API** — 用 URL 表示资源，用 HTTP 方法表示动作</li>
+  <li>**ORM（Prisma）** — 用 JavaScript 操作数据库，不用写 SQL</li>
+  <li>**JWT 认证** — 登录后发令牌，后续请求带令牌验证身份</li>
+  <li>**MVC 模式** — Model（Prisma模型）— View（React）— Controller（Express路由）</li>
+</ol>
+<p>**Q: 前端拿到数据后怎么显示在页面上？**
+A: 用 React 的 `useState` 存数据，`useEffect` 在组件加载时发请求拿数据，然后 JSX 模板自动渲染到页面上。</p>
+<p>**Q: 怎么知道请求有没有成功？**
+A: 打开浏览器开发者工具（F12）→ Network 面板，可以看到每个请求的状态码（200=成功，201=创建成功，401=未登录，500=服务器错误）和返回的数据。</p>
+<p>**Q: 前后端代码在同一台电脑上，怎么互不干扰？**
+A: 前端跑在 5173 端口，后端跑在 3000 端口。Vite 代理让前端能请求后端（解决跨域问题）。</p>
+<p>**Q: 什么是"状态"？**
+A: 状态就是会变化的数据。比如购物车里的商品列表，用户添加/删除商品时，状态变了，页面重新渲染。</p>
+<ol>
+  <li>**TypeScript** — 给 JavaScript 加类型，减少 bug</li>
+  <li>**React Query / SWR** — 更好的数据请求管理</li>
+  <li>**Zustand / Redux** — 复杂状态管理</li>
+  <li>**Docker** — 标准化部署</li>
+  <li>**CI/CD** — 自动化测试与部署</li>
+  <li>**WebSocket** — 实时通信（比如多人协作）</li>
+</ol>
+<hr>
+<blockquote>本教程配套项目代码位于 `D:\test\abc`，前后端均已启动运行。
+访问 http://localhost:5173 体验完整功能。
+登录账号：admin / 123456</blockquote>
+</body></html>
